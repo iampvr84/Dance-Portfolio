@@ -383,6 +383,11 @@
     document.querySelectorAll('[data-accordion] .lab-head').forEach(function (head) {
       var body = head.nextElementSibling;
       if (!body) return;
+      /* Guard against double-binding — the single-file build can reach this
+         from both the DOMContentLoaded hook and its router. Two handlers
+         would toggle open then immediately closed. */
+      if (head.dataset.accordionBound) return;
+      head.dataset.accordionBound = '1';
       head.addEventListener('click', function () {
         var open = head.getAttribute('aria-expanded') === 'true';
         head.setAttribute('aria-expanded', String(!open));

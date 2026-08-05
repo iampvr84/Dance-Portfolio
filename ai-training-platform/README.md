@@ -170,3 +170,28 @@ Internal training material. The curriculum is original writing; it links to offi
 documentation rather than reproducing it, so vendor docs remain the authority on any specific
 API detail. Where this material and the official docs disagree, the official docs are right and
 this repository needs updating.
+
+---
+
+## Single-file build (run it locally with no server)
+
+For local use or emailing to a colleague, bundle everything — all six pages,
+both curricula, labs, glossary, and the news page — into one self-contained
+HTML file:
+
+```bash
+node build-single-file.mjs
+# → dist/ai-training-platform.html  (~307 KB)
+```
+
+Open that file directly from disk. It works over `file://` with no web server,
+no network, and no dependencies. Pages become hash routes (`#/claude`,
+`#/labs`, …) so deep links and browser back/forward still work, and lesson
+progress persists in `localStorage` exactly as in the multi-page version.
+
+The only thing that needs the network is the live news feed at the top of the
+News page; the curated briefing beneath it renders from local data and works
+offline.
+
+Regenerate the bundle after editing any page or curriculum file — it is a
+build artifact, not a source of truth.

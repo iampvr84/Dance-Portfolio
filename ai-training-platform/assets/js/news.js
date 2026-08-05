@@ -242,7 +242,16 @@ function newsCard(item, opts) {
   return a;
 }
 
+var newsInitialised = false;
+
 function initNewsPage() {
+  /* Idempotent: the single-file build has #curated-list present from the
+     start, so this can be reached from both the DOMContentLoaded hook
+     below and the bundle's router. Rendering twice would duplicate every
+     item and double-bind the filters. */
+  if (newsInitialised) return;
+  newsInitialised = true;
+
   var curatedMount = document.querySelector('#curated-list');
   var liveMount = document.querySelector('#live-list');
   var statusEl = document.querySelector('#feed-status');
@@ -296,6 +305,9 @@ function initNewsPage() {
     });
   });
 }
+
+/* Exported so the single-file bundle can drive it from its router. */
+window.initNewsPage = initNewsPage;
 
 document.addEventListener('DOMContentLoaded', function () {
   if (document.querySelector('#curated-list')) initNewsPage();
