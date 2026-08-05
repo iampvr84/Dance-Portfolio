@@ -1,0 +1,41 @@
+[build]
+  publish = "."
+
+# Pretty URLs
+[[redirects]]
+  from = "/claude"
+  to   = "/claude.html"
+  status = 200
+
+[[redirects]]
+  from = "/openai"
+  to   = "/openai.html"
+  status = 200
+
+[[redirects]]
+  from = "/labs"
+  to   = "/labs.html"
+  status = 200
+
+[[redirects]]
+  from = "/news"
+  to   = "/news.html"
+  status = 200
+
+[[redirects]]
+  from = "/glossary"
+  to   = "/glossary.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options        = "SAMEORIGIN"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+    Permissions-Policy     = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

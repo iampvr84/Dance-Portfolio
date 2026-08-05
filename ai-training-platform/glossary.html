@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glossary — AI Training Platform</title>
+<meta name="description" content="Plain-English definitions of the terms that come up when working with OpenAI and Claude, from tokens and context windows to MCP, RAG, evals, and prompt injection." />
+<meta name="color-scheme" content="dark light" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AI</span>
+      <span>AI Training Platform<small>Internal enablement</small></span>
+    </a>
+    <button class="hamburger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="main-nav">
+      <a href="index.html">Overview</a>
+      <a href="claude.html">Claude track</a>
+      <a href="openai.html">OpenAI track</a>
+      <a href="labs.html">Labs</a>
+      <a href="news.html">News</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap-narrow">
+    <span class="eyebrow">Reference</span>
+    <h1>Glossary</h1>
+    <p class="lede">
+      Plain-English definitions, written for someone in their first month. Share this link
+      before a meeting rather than explaining "context window" for the fourth time.
+    </p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap-narrow">
+    <input class="search-box" type="search" id="gloss-search" placeholder="Search terms…" aria-label="Search glossary" />
+    <p id="gloss-empty" class="faint" hidden>No terms match that search.</p>
+
+    <dl>
+
+      <div class="gloss-item"><dt>Agent</dt><dd>A system where the model decides its own next steps in a loop, using tools, until a goal is met — as opposed to a workflow, where your code decides the steps. Agents are appropriate when the task is multi-step, hard to specify in advance, valuable, and recoverable from error. If any of those is false, use a workflow.</dd></div>
+
+      <div class="gloss-item"><dt>Agents SDK</dt><dd>OpenAI's open-source framework for multi-agent systems, providing agents, handoffs, guardrails, tracing, and a runner. Distinct from the Claude Agent SDK, which is Claude Code packaged as a library.</dd></div>
+
+      <div class="gloss-item"><dt>Adaptive thinking</dt><dd>Claude decides for itself how much internal reasoning a request needs, rather than being given a fixed token budget. Set with <code>thinking: {"type": "adaptive"}</code>. It replaced the older <code>budget_tokens</code> approach, which now returns a 400 on current models.</dd></div>
+
+      <div class="gloss-item"><dt>Batch API</dt><dd>Submit many requests for asynchronous processing at roughly half price. Results arrive in arbitrary order, so key them by your own ID rather than by position. The easiest large saving available on either platform.</dd></div>
+
+      <div class="gloss-item"><dt>Compaction</dt><dd>Server-side summarisation of earlier conversation context as it approaches the context limit. The API returns a compaction block you must pass back on subsequent requests — appending only the response text silently loses the state.</dd></div>
+
+      <div class="gloss-item"><dt>Context editing</dt><dd>Clearing stale tool results or thinking blocks from a transcript. Distinct from compaction: editing prunes, compaction summarises.</dd></div>
+
+      <div class="gloss-item"><dt>Context window</dt><dd>The maximum tokens in a single request — system prompt, tools, full conversation history, and the response being generated, all together. Current flagship models offer around 1M tokens. It is working memory for one request, not persistent memory.</dd></div>
+
+      <div class="gloss-item"><dt>Effort</dt><dd>A parameter controlling how much the model thinks and how much work it does per turn. On Claude: <code>low</code> through <code>max</code>, inside <code>output_config</code>, defaulting to <code>high</code>. On OpenAI, an equivalent reasoning-effort setting. Often a cheaper fix for shallow output than upgrading the model.</dd></div>
+
+      <div class="gloss-item"><dt>Embedding</dt><dd>A numeric vector representing the meaning of a piece of text, so that similar text produces nearby vectors. The basis of semantic search and RAG.</dd></div>
+
+      <div class="gloss-item"><dt>Eval / eval set</dt><dd>A collection of real inputs with known-good outputs or gradeable rubrics, used to measure whether a change helped. The single practice that most separates teams who ship AI reliably from teams who ship it hopefully.</dd></div>
+
+      <div class="gloss-item"><dt>Function calling / tool use</dt><dd>Describing functions to the model so it can request them with arguments. Your code executes them and returns results — the model never runs your code. Tool arguments are model output and must be treated as untrusted input.</dd></div>
+
+      <div class="gloss-item"><dt>Grounding</dt><dd>Supplying real source material — retrieved documents, search results, tool output — so the model answers from evidence rather than training recall. The structural fix for fabrication.</dd></div>
+
+      <div class="gloss-item"><dt>Guardrail</dt><dd>A validation step on input, output, or action that can block or redirect the model. Because it is code you control, it prevents an outcome rather than merely requesting good behaviour, which is why it works where a prompt instruction does not.</dd></div>
+
+      <div class="gloss-item"><dt>Hallucination</dt><dd>Confident, fluent, false output. A structural consequence of next-token prediction, not a bug to be instructed away. Reduce it with grounding, citations, and letting the model say it does not know.</dd></div>
+
+      <div class="gloss-item"><dt>Handoff</dt><dd>One agent transferring a conversation to another, more specialised agent. Several narrow agents connected by handoffs are more reliable and easier to debug than one agent with every tool.</dd></div>
+
+      <div class="gloss-item"><dt>Managed Agents</dt><dd>Anthropic's surface where the agent loop runs on Anthropic's orchestration layer and tools execute in a hosted per-session container. You create a versioned agent configuration once and reference it by ID from every session.</dd></div>
+
+      <div class="gloss-item"><dt>MCP (Model Context Protocol)</dt><dd>An open standard for exposing tools and data to a model. Write an MCP server once and any MCP-compatible client can use it — which is why MCP integrations survive model migrations, framework changes, and vendor changes.</dd></div>
+
+      <div class="gloss-item"><dt>Multimodal</dt><dd>Able to accept more than text — images, audio, documents. Current models support high-resolution vision, with image coordinates mapping directly to pixels.</dd></div>
+
+      <div class="gloss-item"><dt>Prompt caching</dt><dd>Reusing the processed form of a repeated prompt prefix, billed at roughly 10% of standard input price. It is a byte-exact prefix match, so a timestamp or user ID early in the prompt silently disables it. Verify with the cached-token count in the usage object.</dd></div>
+
+      <div class="gloss-item"><dt>Prompt injection</dt><dd>Instructions hidden in content the model reads — a web page, an email, a ticket, a document, a PR comment. The defence is not telling the model to ignore them; it is constraining what tools can do so that obeying an injection has an acceptable worst case.</dd></div>
+
+      <div class="gloss-item"><dt>Prefill</dt><dd>An older technique of ending the message array with a partial assistant turn to force an output shape. It returns a 400 on current Claude models. Structured outputs replace it, and the stop sequences and retry loops built around it become dead code.</dd></div>
+
+      <div class="gloss-item"><dt>RAG (retrieval-augmented generation)</dt><dd>Retrieving relevant documents and putting them in the prompt so the model answers from your data. Most RAG failures are retrieval failures, so measure retrieval recall separately before tuning any prompt.</dd></div>
+
+      <div class="gloss-item"><dt>Reasoning tokens</dt><dd>Tokens the model generates while thinking before answering. They bill at the output rate and are invisible in the response text, which makes them the usual explanation for a bill much larger than visible output suggests.</dd></div>
+
+      <div class="gloss-item"><dt>Re-ranking</dt><dd>Retrieving a larger candidate set cheaply, then using a model to rank the best few. One of the most reliable ways to improve retrieval quality without re-architecting.</dd></div>
+
+      <div class="gloss-item"><dt>Responses API</dt><dd>OpenAI's current default interface, combining Chat Completions with built-in tool use — web search, file search, computer use — in a single call. Chat Completions remains the portability choice.</dd></div>
+
+      <div class="gloss-item"><dt>Server-side tools</dt><dd>Tools that execute on the provider's infrastructure rather than yours — web search, web fetch, code execution. You declare them and the provider runs them. Their errors typically arrive as a successful response containing an error object, not as an exception.</dd></div>
+
+      <div class="gloss-item"><dt>Skills</dt><dd>Packaged task-specific instructions and files the model loads on demand, such as the pre-built document skills for spreadsheets, slide decks, and PDFs. Their value is progressive disclosure: the description sits in context, the full content loads only when relevant.</dd></div>
+
+      <div class="gloss-item"><dt>stop_reason</dt><dd>Why generation ended: finished naturally, hit the token cap, wants a tool result, paused, or refused. Always branch on it before trusting the response body — on a refusal the content may be empty.</dd></div>
+
+      <div class="gloss-item"><dt>Streaming</dt><dd>Receiving the response token by token rather than waiting for completion. Essential above roughly 16,000 output tokens to avoid HTTP timeouts, and the main determinant of how fast a product feels.</dd></div>
+
+      <div class="gloss-item"><dt>Structured outputs</dt><dd>Constraining the response to a JSON schema so it is guaranteed parseable. Guarantees the shape, never the truth — a schema requiring an integer returns one even when the source document was blank. Model uncertainty explicitly with nullable fields and a confidence score.</dd></div>
+
+      <div class="gloss-item"><dt>System prompt</dt><dd>Persistent instructions defining role, constraints, and output conventions. Also the front of the cacheable prefix, which is why interpolating anything dynamic into it is expensive.</dd></div>
+
+      <div class="gloss-item"><dt>Temperature</dt><dd>A sampling parameter controlling randomness on older models. Removed on current Claude flagship models, where sending it returns a 400. Steer behaviour with prompting and effort instead.</dd></div>
+
+      <div class="gloss-item"><dt>Token</dt><dd>The unit models read and write — roughly 3–4 characters of English, far fewer for code and non-English text. The unit of both cost and context. Count with the provider's own endpoint; OpenAI's tiktoken gives wrong numbers for Claude.</dd></div>
+
+      <div class="gloss-item"><dt>Tool runner</dt><dd>An SDK helper that drives the tool-calling loop for you. It yields each assistant message before tools execute, so approval gates, logging, and interception do not require hand-writing the loop.</dd></div>
+
+      <div class="gloss-item"><dt>Tool search</dt><dd>Letting the model discover relevant tools from a large library instead of loading every schema on every request. It appends schemas rather than swapping them, which preserves the prompt cache.</dd></div>
+
+      <div class="gloss-item"><dt>Vault</dt><dd>In Managed Agents, a store for credentials that Anthropic injects into outbound requests after they leave the sandbox. Code running in the container — including code the agent writes — cannot read them.</dd></div>
+
+      <div class="gloss-item"><dt>Vector store</dt><dd>A database of embeddings supporting nearest-neighbour search. If it holds documents with different access levels, permissions must be enforced at retrieval time, before anything reaches the model.</dd></div>
+
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>AI Training Platform · content verified August 2026</span>
+    <span><a href="index.html">Back to overview</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    AITP.initSearch('#gloss-search', '.gloss-item', '#gloss-empty');
+  });
+</script>
+
+</body>
+</html>

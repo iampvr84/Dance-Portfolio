@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>News — AI Training Platform</title>
+<meta name="description" content="A live feed of official Anthropic and OpenAI announcements, plus a curated briefing of the changes that actually require action from a team building on these platforms." />
+<meta name="color-scheme" content="dark light" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AI</span>
+      <span>AI Training Platform<small>Internal enablement</small></span>
+    </a>
+    <button class="hamburger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="main-nav">
+      <a href="index.html">Overview</a>
+      <a href="claude.html">Claude track</a>
+      <a href="openai.html">OpenAI track</a>
+      <a href="labs.html">Labs</a>
+      <a href="news.html">News</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Stay current</span>
+    <h1>What changed, and what you should do about it</h1>
+    <p class="lede">
+      A live feed of official Anthropic and OpenAI posts, plus a hand-written briefing of the
+      changes that actually require action — deprecations, price moves, and new capabilities
+      worth adopting.
+    </p>
+    <div class="filter-row">
+      <button class="chip on" type="button" data-filter="all">Everything</button>
+      <button class="chip" type="button" data-filter="anthropic">Anthropic</button>
+      <button class="chip" type="button" data-filter="openai">OpenAI</button>
+      <button class="chip" type="button" data-filter="industry">Industry</button>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Live feed</h2>
+      <p>Fetched directly from the official Anthropic and OpenAI RSS feeds each time this page loads.</p>
+    </div>
+    <div id="feed-status" class="feed-status">Loading…</div>
+    <div id="live-list"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Curated briefing</h2>
+      <p>
+        The subset that matters if you are building on these platforms, each with a note on what
+        to actually do. Hand-maintained — last verified <strong data-curated-verified>—</strong>.
+      </p>
+    </div>
+    <div id="curated-list"></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Read the sources directly</h3>
+        <p class="mt-1">
+          <a href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic News</a> ·
+          <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Claude model overview</a><br>
+          <a href="https://openai.com/news/" target="_blank" rel="noopener noreferrer">OpenAI News</a> ·
+          <a href="https://openai.com/news/product-releases/" target="_blank" rel="noopener noreferrer">OpenAI product releases</a>
+        </p>
+      </div>
+      <div class="card">
+        <h3>Make this someone's job</h3>
+        <p class="mt-1">Assign one person to read release notes and deprecation notices monthly, keep an
+          inventory of which vendor features you depend on and how load-bearing each is, and raise
+          anything that needs a migration plan. Two deprecations landed on these platforms in a single
+          year — this is a recurring cost, not a one-off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>AI Training Platform · content verified August 2026</span>
+    <span><a href="index.html">Back to overview</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/news.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OpenAI track — AI Training Platform</title>
+<meta name="description" content="Fifteen lessons on OpenAI, from the GPT-5.6 tiers and prompting through the Responses API, structured outputs, RAG, the Agents SDK, evals, and governance." />
+<meta name="color-scheme" content="dark light" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">AI</span>
+      <span>AI Training Platform<small>Internal enablement</small></span>
+    </a>
+    <button class="hamburger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="main-nav">
+      <a href="index.html">Overview</a>
+      <a href="claude.html">Claude track</a>
+      <a href="openai.html">OpenAI track</a>
+      <a href="labs.html">Labs</a>
+      <a href="news.html">News</a>
+      <a href="glossary.html">Glossary</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Track · OpenAI</span>
+    <h1>OpenAI, from foundations to production</h1>
+    <p class="lede">
+      Fifteen lessons across five levels. Each one takes 11–16 minutes to read, has an
+      exercise designed for your own data and systems, and ends with a knowledge check.
+      Click any lesson to open it.
+    </p>
+
+    <div class="card" style="max-width:520px">
+      <div class="progress-bar" data-track-progress="openai"><span style="width:0%"></span></div>
+      <div class="progress-meta">
+        <span data-track-label="openai">0 of 15 lessons</span>
+        <span data-track-pct="openai">0%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="callout warn" style="margin-bottom:22px">
+      <strong>A note on freshness.</strong> Model names and prices on this platform move
+      unusually fast — GPT-5.6 Luna dropped 80% in price three weeks after launch. Treat every
+      figure in this track as a dated snapshot and verify against the official pricing page
+      before building a business case on it.
+    </div>
+    <div id="track-mount"></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="card">
+      <h3>Finished the track?</h3>
+      <p class="mt-1">Move on to the <a href="labs.html">Labs</a> for build exercises you can complete in an
+        afternoon, or take the <a href="claude.html">Claude track</a> to be able to make an informed
+        platform comparison rather than a preference-based one.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>AI Training Platform · content verified August 2026</span>
+    <span><a href="index.html">Back to overview</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/curriculum-openai.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    AITP.renderTrack(window.TRACK_OPENAI, '#track-mount');
+    AITP.refreshTrackHeader(window.TRACK_OPENAI);
+  });
+</script>
+
+</body>
+</html>
